@@ -161,6 +161,7 @@ function FrevaGPT() {
      */
     dispatch(addElement({ variant: "User", content: input }));
     setShowSuggestions(false);
+    dispatch(setLastVariant("User"));
     setLoading(true);
 
     // backend always requires a thread id to be send with streamresponse

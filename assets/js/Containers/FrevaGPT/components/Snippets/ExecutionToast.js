@@ -6,11 +6,10 @@ import { FaInfoCircle } from "react-icons/fa";
 
 import PropTypes from "prop-types";
 
+import { calculatePercentage } from "../../utils";
+
 function ExecutionToast({ details }) {
-  const percentage =
-    Math.round(
-      ((details.progress.current * 100) / details.progress.total) * 100
-    ) / 100;
+  const percentage = calculatePercentage(details);
 
   return (
     <>
@@ -31,12 +30,14 @@ function ExecutionToast({ details }) {
                   <FaInfoCircle color="grey" size="20" className="me-2" />
                   <div>{details.message}</div>
                 </div>
-                <ProgressBar
-                  now={percentage}
-                  label={`${percentage}%`}
-                  variant="success"
-                  animated
-                />
+                {percentage ? (
+                  <ProgressBar
+                    now={percentage}
+                    label={`${percentage}%`}
+                    variant="success"
+                    animated
+                  />
+                ) : null}
               </Toast.Body>
             </Toast>
           </ToastContainer>

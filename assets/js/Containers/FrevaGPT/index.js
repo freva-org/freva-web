@@ -161,6 +161,7 @@ function FrevaGPT() {
      */
     dispatch(addElement({ variant: "User", content: input }));
     setShowSuggestions(false);
+    dispatch(setLastVariant("User"));
     setLoading(true);
 
     // backend always requires a thread id to be send with streamresponse
@@ -280,7 +281,9 @@ function FrevaGPT() {
      * @param {object} varObj - Object containing current varaint and content
      */
     dispatch(addElement(varObj));
-    dispatch(setLastVariant(varObj.variant));
+    if (varObj.variant !== "ServerHint") {
+      dispatch(setLastVariant(varObj.variant));
+    }
     if (chatExceedsWindow()) {
       setShowScrollButtons(true);
     }

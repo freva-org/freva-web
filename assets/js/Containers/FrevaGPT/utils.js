@@ -1,4 +1,4 @@
-import { isEmpty } from "lodash";
+import { isEmpty, has } from "lodash";
 
 import { browserHistory } from "react-router";
 
@@ -177,6 +177,19 @@ export function extractOutput(content) {
     }
   }
   return output;
+}
+
+export function calculatePercentage(values) {
+  let percentage = undefined;
+
+  if (has(values, "progress")) {
+    percentage =
+      Math.round(
+        ((values.progress.current * 100) / values.progress.total) * 100
+      ) / 100;
+  }
+
+  return percentage;
 }
 
 /*-------------------------------------------------------------------------------------------------

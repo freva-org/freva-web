@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## [v2612.0.1]
 ### Changed:
 - Chatbot: Displaying number of code block reexecuting
+## [v2612.0.0]
+### Changed
+- Chatbot: Removed trailing slashes from chatbot endpoints
 ## [v2611.1.2]
 ### Changed
 - Chatbot: Adapted message below downloadable files to be less alarming

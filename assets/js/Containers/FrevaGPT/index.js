@@ -131,7 +131,7 @@ function FrevaGPT() {
         Accept: "application/json",
         "Content-Type": "application/json",
         "X-Freva-Thread-Id": threadID,
-        "X-Freva-Bot-Model": botModel,
+        "X-Freva-Bot-Model": botModel ? botModel : "local",
       },
       body: JSON.stringify({
         thread_id: threadID,
@@ -441,7 +441,7 @@ function FrevaGPT() {
         Accept: "application/json",
         "Content-Type": "application/json",
         "X-Freva-Thread-Id": grepThreadID(),
-        "X-Freva-Bot-Model": botModel,
+        "X-Freva-Bot-Model": botModel ? botModel : "local",
       },
       body: JSON.stringify({
         input,

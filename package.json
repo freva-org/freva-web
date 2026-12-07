@@ -1,6 +1,6 @@
 {
   "name": "evaluation_system_web",
-  "version": "v2612.0.0",
+  "version": "v2612.0.1",
   "description": "React-bits of the freva-web interface. The react-parts of the web interface include the plugin-selection, the data-browser and the result-browser",
   "main": "index.js",
   "engines": {

@@ -1,12 +1,16 @@
 import React from "react";
 
-import { Toast, ToastContainer } from "react-bootstrap";
+import { Toast, ToastContainer, ProgressBar } from "react-bootstrap";
 
 import { FaInfoCircle } from "react-icons/fa";
 
 import PropTypes from "prop-types";
 
+import { calculatePercentage } from "../../utils";
+
 function ExecutionToast({ details }) {
+  const percentage = calculatePercentage(details);
+
   return (
     <>
       {details.status ? (
@@ -21,9 +25,19 @@ function ExecutionToast({ details }) {
             style={{ zIndex: 1 }}
           >
             <Toast className="bot-shadow br-8">
-              <Toast.Body className="d-flex align-items-center">
-                <FaInfoCircle color="grey" size="20" className="me-2" />
-                <div>{details.message}</div>
+              <Toast.Body>
+                <div className="d-flex align-items-center">
+                  <FaInfoCircle color="grey" size="20" className="me-2" />
+                  <div>{details.message}</div>
+                </div>
+                {percentage ? (
+                  <ProgressBar
+                    now={percentage}
+                    label={`${details.progress.current}/${details.progress.total}`}
+                    variant="success"
+                    animated
+                  />
+                ) : null}
               </Toast.Body>
             </Toast>
           </ToastContainer>

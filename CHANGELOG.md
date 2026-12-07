@@ -1,6 +1,10 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+## [v2612.0.1]
+### Changed:
+- Chatbot: Displaying number of code block reexecuting
 ## [v2611.1.2]
 ### Changed
 - Chatbot: Adapted message below downloadable files to be less alarming

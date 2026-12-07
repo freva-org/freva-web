@@ -33,7 +33,7 @@ function ExecutionToast({ details }) {
                 {percentage ? (
                   <ProgressBar
                     now={percentage}
-                    label={`${percentage}%`}
+                    label={`${details.progress.current}/${details.progress.total}`}
                     variant="success"
                     animated
                   />

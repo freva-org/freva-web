@@ -130,7 +130,7 @@ function FrevaGPT() {
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
-        "X-Freva-Thread-Id": threadID,
+        "X-Freva-Thread-Id": threadID, // should always be set
         "X-Freva-Bot-Model": botModel ? botModel : "local",
       },
       body: JSON.stringify({
@@ -434,15 +434,19 @@ function FrevaGPT() {
      * @param {string} input - User input
      */
     // response of a new bot request is streamed
+    const headers = {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "X-Freva-Bot-Model": botModel ? botModel : "local",
+    };
+
+    if (grepThreadID()) {
+      headers["X-Freva-Thread-Id"] = grepThreadID();
+    }
     const response = await fetchWithAuth(`/api/chatbot/streamresponse`, {
       method: "POST",
       credentials: "same-origin",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        "X-Freva-Thread-Id": grepThreadID(),
-        "X-Freva-Bot-Model": botModel ? botModel : "local",
-      },
+      headers,
       body: JSON.stringify({
         input,
         thread_id: grepThreadID(),

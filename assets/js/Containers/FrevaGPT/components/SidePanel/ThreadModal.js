@@ -46,7 +46,7 @@ function ThreadModal({
         headers: {
           Accept: "application/json",
           "Content-Type": "application/json",
-          "X-Freva-Thread-Id": element.thread_id,
+          "X-Freva-Thread-Id": element.thread_id, // should always be set
         },
         body: JSON.stringify({
           thread_id: element.thread_id,
@@ -79,7 +79,7 @@ function ThreadModal({
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
-        "X-Freva-Thread-Id": element.thread_id,
+        "X-Freva-Thread-Id": element.thread_id, // should always be set
       },
       body: JSON.stringify({
         thread_id: element.thread_id,

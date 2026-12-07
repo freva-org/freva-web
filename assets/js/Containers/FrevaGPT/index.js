@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 
 import { Container, Row, Col, Spinner } from "react-bootstrap";
 
-import { isEmpty } from "lodash";
+import { isEmpty, has } from "lodash";
 
 import BotHeader from "./components/ChatComponents/BotHeader";
 import ChatBlock from "./components/ChatComponents/ChatBlock";
@@ -316,10 +316,16 @@ function FrevaGPT() {
 
       // handle code execution status
       if (Object.keys(varObj.content).includes("busy")) {
-        setExecutionRunning({
+        const updateContent = {
           status: varObj.content.busy,
           message: varObj.content.detail,
-        });
+        };
+
+        // when rerunning is done ServerHint doesn't contain progress anymore
+        if (has(varObj.content, "progress")) {
+          updateContent.progress = varObj.content.progress;
+        }
+        setExecutionRunning(updateContent);
       }
     }
   }

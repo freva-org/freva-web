@@ -124,12 +124,14 @@ function FrevaGPT() {
      *
      * @param {string} threadID - ThreadID of conversation which should be loaded
      */
-    const response = await fetchWithAuth(`/api/chatbot/getthread/`, {
+    const response = await fetchWithAuth(`/api/chatbot/getthread`, {
       method: "POST",
       credentials: "same-origin",
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
+        "X-Freva-Thread-Id": threadID, // should always be set
+        "X-Freva-Bot-Model": botModel ? botModel : "local",
       },
       body: JSON.stringify({
         thread_id: threadID,
@@ -167,7 +169,7 @@ function FrevaGPT() {
     // backend always requires a thread id to be send with streamresponse
     // for new conversation without existing thread id -> request new thread id and set it
     if (isEmpty(grepThreadID())) {
-      const response = await fetchWithAuth("/api/chatbot/newthread/");
+      const response = await fetchWithAuth("/api/chatbot/newthread");
 
       if (response.ok) {
         const init_thread_id = await response.json();
@@ -221,7 +223,7 @@ function FrevaGPT() {
      * @param {boolean} dispatchStopMessage - Determines if stop message should be shown
      */
     if (grepThreadID() && loading) {
-      const response = await fetchWithAuth(`/api/chatbot/stop/`, {
+      const response = await fetchWithAuth(`/api/chatbot/stop`, {
         method: "POST",
         credentials: "same-origin",
         headers: {
@@ -438,13 +440,19 @@ function FrevaGPT() {
      * @param {string} input - User input
      */
     // response of a new bot request is streamed
-    const response = await fetchWithAuth(`/api/chatbot/streamresponse/`, {
+    const headers = {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      "X-Freva-Bot-Model": botModel ? botModel : "local",
+    };
+
+    if (grepThreadID()) {
+      headers["X-Freva-Thread-Id"] = grepThreadID();
+    }
+    const response = await fetchWithAuth(`/api/chatbot/streamresponse`, {
       method: "POST",
       credentials: "same-origin",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify({
         input,
         thread_id: grepThreadID(),

@@ -331,16 +331,22 @@ export async function requestEditEndpoint(index) {
    */
 
   let results = { history: [], new_thread_id: "" };
+  const headers = {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+  };
+  // only send threadId if given
+  if (grepThreadID()) {
+    headers["X-Freva-Thread-Id"] = grepThreadID();
+  }
+
   // if index == 0 the first element is changed which is equal to starting a new chat
   // so we don't need a history and therefore skip requesting and setting it via the editthread endpoint
   if (index !== 0) {
     const response = await fetchWithAuth(`/api/chatbot/editthread`, {
       method: "POST",
       credentials: "same-origin",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify({
         source_thread_id: grepThreadID(),
         user_index: index,

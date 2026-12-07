@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v2612.0.2]
+### Added:
+- Chatbot: Added thread id and bot model to header
 ## [v2612.0.1]
 ### Changed:
 - Chatbot: Displaying number of code block reexecuting

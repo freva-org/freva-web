@@ -1,8 +1,30 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+## [v2612.0.0]
+### Changed
+- Chatbot: Removed trailing slashes from chatbot endpoints
+## [v2611.1.2]
+### Changed
+- Chatbot: Adapted message below downloadable files to be less alarming
+### Fixed
+- Chatbot: Excluded ServerHint from Variant setiing to re-enable prober loading texts
+##[v2611.1.1]
+### Removed
+- Chatbot: Removed model switch
+### Changed
+- Chatbot: Set default bot model as "local"
+##[v2611.1.0]
+### Added
+- Chatbot: Added feature to show all file types and download them on click
+##[v2611.0.0]
+### Changed
+- Chatbot: Adapted justfile to start frontend and bot components
+### Added
+- Chatbot: Compose file for starting bot services
 ##[v2609.1.2]
-### Chnaged
+### Changed
 - Utilizing message details from server for execution toast
 ##[v2609.1.1]
 ### Changed
